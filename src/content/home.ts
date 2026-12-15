@@ -23,11 +23,6 @@ export type SystemPart = {
 
 export const systemParts: SystemPart[] = [
   {
-    icon: "pin",
-    title: "Google Business Profile",
-    body: 'Where homeowners find you when they search "kitchen renovation near me." We set it up properly, post weekly, add project photos and manage your reviews.',
-  },
-  {
     icon: "send",
     title: "Paid social",
     body: "Meta ads that put your finished projects in front of homeowners in your service area. We write, design, launch and adjust them every week.",
@@ -37,6 +32,11 @@ export const systemParts: SystemPart[] = [
     title: "Google Ads",
     tag: { label: "Growth", tone: "mint" },
     body: "Search ads that put you at the top when homeowners in your area search for the work you want more of. Every keyword is judged on visits booked.",
+  },
+  {
+    icon: "pin",
+    title: "Google Business Profile",
+    body: 'Where homeowners find you when they search "kitchen renovation near me." We set it up properly, post weekly, add project photos and manage your reviews.',
   },
   {
     icon: "browser",
@@ -69,6 +69,18 @@ export const processSteps = [
   },
 ];
 
+/** The strip under the hero. Steed Art's four months, as published in the case study. */
+export const resultsStrip = {
+  stats: [
+    { value: "415", label: "Enquiries generated" },
+    { value: "55", label: "Site visits booked" },
+    { value: "5", label: "Projects signed" },
+    { value: "4 months", label: "Campaign length" },
+  ],
+  source: "Steed Art campaign results",
+  href: "/results/steed-art",
+};
+
 export const steedArtStats = [
   { value: "40x", label: "gross profit on ad spend" },
   { value: "55", label: "highly interested visits booked" },
@@ -76,7 +88,7 @@ export const steedArtStats = [
 ];
 
 export const steedArtQuote = {
-  text: "I never would have thought a simple commitment could lead to so many clients and such high-quality leads. Their team is amazingly good at what they do and knows how to do it well. They know the market and navigate the strategy so well that it’s hard to keep up with how fast they move.",
+  text: "I never would have thought a simple commitment could lead to so many clients and such high-quality leads.",
   name: "Mohtashim Ahmed Khilji",
   role: "Founder, Steed Art",
 };
@@ -97,7 +109,7 @@ export const plans = [
   {
     name: "Basic",
     price: "$1,499",
-    blurb: "For firms that want a steady flow of consultation requests.",
+    blurb: "We generate the enquiries. You handle the conversations.",
     featured: false,
     features: [
       "Meta ads strategy, creative and weekly management",
@@ -110,7 +122,7 @@ export const plans = [
   {
     name: "Growth",
     price: "$2,499",
-    blurb: "For firms that want booked site visits, not just leads.",
+    blurb: "We generate the enquiries, qualify prospects and book your site visits.",
     featured: true,
     features: [
       "Everything in Basic",
@@ -159,8 +171,7 @@ export const comparison = {
 export const goodFit = [
   "Have finished projects you can photograph. Your work is the ad.",
   "Do projects big enough that one new client pays for months of marketing",
-  "Can reply to a new enquiry within a day",
-  "Can put at least CAD $1,000/month into ads",
+  "Can put at least CAD $1,000/month into ads and have room for new projects",
 ];
 
 export const notFit = [
@@ -175,32 +186,36 @@ export const faqs = [
     a: "No. You pay Meta and Google directly from your own ad accounts, so you always see exactly where the money goes. We recommend starting at CAD $1,000/month or more.",
   },
   {
-    q: "Is there a contract?",
-    a: "No. Plans are month to month, and you can cancel before your next billing date.",
+    q: "Do you really book the site visits for us?",
+    a: "On Growth, yes. We contact every new lead, ask the qualifying questions we agree with you, and book the visit straight into your calendar with the project notes attached. You just show up.",
+  },
+  {
+    q: "How do you decide who is qualified?",
+    a: "You do. At onboarding we agree what a good client looks like for your firm: project type, area, budget range, timeline and who makes the decision. On Growth, we only book visits with people who meet it, and log why the others didn't.",
   },
   {
     q: "How soon will I see results?",
     a: "Setup takes about two weeks and campaigns go live in week three. The first month is mostly testing. Judge us on months two and three.",
   },
   {
-    q: "Who owns the accounts?",
-    a: "You do. Your ad accounts, Google Business Profile and website stay in your name, even if you leave.",
-  },
-  {
-    q: "Who creates the ads?",
-    a: "We do. Our team writes and designs every ad from your project photos and videos. You approve before anything goes live.",
+    q: "Is there a contract?",
+    a: "No. Plans are month to month, and you can cancel before your next billing date.",
   },
   {
     q: "What do you need from me?",
     a: "Good photos of finished projects and quick approvals. On Basic, fast replies to the leads we send you. On Growth, open time in your calendar for the visits we book.",
   },
   {
-    q: "Do I need a new website?",
-    a: "Not to start. But if your current site is slow or hard to book from, the CAD $699 website add-on usually pays for itself quickly.",
+    q: "Who creates the ads?",
+    a: "We do. Our team writes and designs every ad from your project photos and videos. You approve before anything goes live.",
   },
   {
-    q: "Do you really book the site visits for us?",
-    a: "On Growth, yes. We contact every new lead, ask the qualifying questions we agree with you, and book the visit straight into your calendar with the project notes attached. You just show up.",
+    q: "Who owns the accounts?",
+    a: "You do. Your ad accounts, Google Business Profile and website stay in your name, even if you leave.",
+  },
+  {
+    q: "Do I need a new website?",
+    a: "Not to start. But if your current site is slow or hard to book from, the CAD $699 website add-on usually pays for itself quickly.",
   },
   {
     q: "Do you manage our Instagram?",

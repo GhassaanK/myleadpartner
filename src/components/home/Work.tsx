@@ -2,12 +2,12 @@ import Link from "next/link";
 import { CountUp } from "@/components/site/CountUp";
 import { otherWork } from "@/content/home";
 import type { HomeContent } from "@/lib/home";
-import { ArrowRight, Button, Container, H2, Lead, Photo, Reveal, Serif, SerifText, Stagger } from "@/components/site/ui";
+import { ArrowRight, Button, Container, H2, Lead, Photo, Reveal, Serif, SerifText, Stagger, sunkenBand } from "@/components/site/ui";
 
 export function FeaturedCase({ content }: { content: HomeContent["featured"] }) {
   const quote = content.quote;
   return (
-    <section id="work" className="pt-4 pb-16 md:pt-6 md:pb-24">
+    <section id="work" className="pt-4 pb-16 md:pt-6 md:pb-24" style={sunkenBand({ fadeIn: false, fadeOut: true })}>
       <Container>
         <Reveal>
         <div className="grid gap-10 rounded-3xl bg-inverse p-6 text-on-inverse md:p-14 lg:grid-cols-2 lg:gap-12">
@@ -44,13 +44,22 @@ export function FeaturedCase({ content }: { content: HomeContent["featured"] }) 
                 <span className="text-on-inverse-muted">{quote.role}</span>
               </figcaption>
             </figure>
-            <Link
-              href={content.href}
-              className="group inline-flex items-center gap-2 text-base font-medium text-canvas hover:text-mint-light"
-            >
-              Read the full case study
-              <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+              <Link
+                href={content.href}
+                className="group inline-flex items-center gap-2 text-base font-medium text-canvas hover:text-mint-light"
+              >
+                Read the full case study
+                <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
+              </Link>
+              <Link
+                href="/results"
+                className="group inline-flex items-center gap-2 text-base font-medium text-on-inverse-muted hover:text-canvas"
+              >
+                View all results
+                <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
+              </Link>
+            </div>
           </div>
         </div>
         </Reveal>

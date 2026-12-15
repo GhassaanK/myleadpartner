@@ -31,7 +31,7 @@ export const defaultHome: HomeContent = {
   hero: {
     headline: "More *booked* consultations for interior design and renovation firms.",
     intro:
-      "We run your Meta and Google ads, Google Business Profile and website as one system, and on Growth we book the site visits for you. It's built to bring you homeowners who are ready to talk, not people collecting free quotes.",
+      "We run your ads, Google profile and website, and on Growth we book the site visits for you. Homeowners ready to talk, not people collecting free quotes.",
     note: "Plans from CAD $1,499/month. Month to month, cancel anytime.",
     image: images.hero,
     imageAlt: "Finished interior project",
@@ -41,8 +41,7 @@ export const defaultHome: HomeContent = {
   featured: {
     headline: "From referrals only to 5 *signed* projects in four months",
     paragraphs: [
-      "Steed Art had never marketed itself. Every project came through word of mouth. We set up their ad accounts, socials, Google Business Profile, website and a tracked lead pipeline, then started testing offers.",
-      "A low-cost kitchen renovation offer brought in leads fast, but only 1 in 22 booked a site visit. An office renovation offer brought in fewer leads, and nearly half of them booked.",
+      "Steed Art had only ever worked from referrals. We built their ads, Google profile, website and lead tracking, then tested offers. A cheap kitchen offer brought 326 leads and 15 visits. An office renovation offer brought 89 leads, and 40 of them booked a site visit.",
     ],
     stats: steedArtStats,
     image: images.steedArt,

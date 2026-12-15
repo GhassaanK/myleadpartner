@@ -3,7 +3,7 @@ import { Badge, Container, H2, IconTile, Lead, Reveal, Serif, sunkenBand, Stagge
 
 export function System() {
   return (
-    <section id="system" className="py-16 md:py-24" style={sunkenBand({ fadeIn: false, fadeOut: true })}>
+    <section id="system" className="py-16 md:py-24" style={sunkenBand({ fadeIn: true, fadeOut: false })}>
       <Container className="flex flex-col gap-12">
         <Reveal className="flex max-w-[760px] flex-col gap-4">
           <H2>

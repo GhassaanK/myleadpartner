@@ -143,18 +143,8 @@ export function Problem() {
             places.
           </h2>
           <p className="max-w-[480px] text-lg leading-[29px] text-on-inverse-muted">
-            None of it is connected, so none of it builds on itself. Every channel is someone&apos;s side job, and
-            nobody is accountable for the result.
+            None of it is connected, and nobody is accountable for the result.
           </p>
-          <div className="flex max-w-[480px] gap-3.5 rounded-2xl border border-mint/20 bg-inverse-raised p-5">
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-mint text-ink">
-              <Check size={16} />
-            </span>
-            <p className="text-[17px] leading-[26px] font-medium text-on-inverse">
-              We replace all of that with one team that owns every channel, measured on one thing: consultations
-              booked with people who can afford your work.
-            </p>
-          </div>
         </Reveal>
 
         <Reveal delay={150}>

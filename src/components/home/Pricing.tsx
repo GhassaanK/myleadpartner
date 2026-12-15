@@ -4,7 +4,7 @@ import { Badge, Button, Check, Container, H2, Lead, Reveal, Serif, SerifText, su
 export function Pricing({ content }: { content: PricingContent }) {
   const { plans, addOns } = content;
   return (
-    <section id="pricing" className="py-20 md:py-28" style={sunkenBand()}>
+    <section id="pricing" className="pt-4 pb-20 md:pt-6 md:pb-28" style={sunkenBand({ fadeIn: false, fadeOut: true })}>
       <Container className="flex flex-col gap-12">
         <Reveal className="flex flex-col items-center gap-4 text-center">
           <H2>

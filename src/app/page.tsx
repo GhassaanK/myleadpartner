@@ -3,12 +3,12 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { PageMotion } from "@/components/site/PageMotion";
 import { FloatingCta } from "@/components/site/FloatingCta";
-import { Hero, Industries } from "@/components/home/Hero";
+import { Hero, Industries, ResultsStrip } from "@/components/home/Hero";
 import { Problem } from "@/components/home/Problem";
 import { System } from "@/components/home/System";
 import { Process } from "@/components/home/Process";
-import { FeaturedCase, MoreWork } from "@/components/home/Work";
-import { Comparison, Pricing } from "@/components/home/Pricing";
+import { FeaturedCase } from "@/components/home/Work";
+import { Pricing } from "@/components/home/Pricing";
 import { Faq, Fit } from "@/components/home/Fit";
 import { FinalCta } from "@/components/home/FinalCta";
 import { getHomeContent } from "@/lib/home";
@@ -77,14 +77,13 @@ export default async function Home() {
       <SiteHeader />
       <main className="page-fade">
         <Hero content={content.hero} />
+        <ResultsStrip />
         <Industries />
         <Problem />
-        <System />
-        <Process />
         <FeaturedCase content={content.featured} />
-        <MoreWork />
+        <System />
         <Pricing content={pricing} />
-        <Comparison comparison={pricing.comparison} />
+        <Process />
         <Fit />
         <Faq faqs={content.faqs} />
         <FinalCta />

@@ -1,10 +1,10 @@
-import { industries } from "@/content/home";
+import Link from "next/link";
+import { industries, resultsStrip } from "@/content/home";
 import type { HomeContent } from "@/lib/home";
-import { CountUp } from "@/components/site/CountUp";
-import { Badge, Button, Container, IconTile, Lead, Photo, Reveal, SerifText, rise } from "@/components/site/ui";
+import { HeroVideo } from "./HeroVideo";
+import { ArrowRight, Button, Container, Lead, Reveal, SerifText, rise } from "@/components/site/ui";
 
 export function Hero({ content }: { content: HomeContent["hero"] }) {
-  const { stat, booking } = content;
   return (
     <section className="pt-20 pb-16 md:pt-28">
       <Container className="flex flex-col items-center gap-7 text-center">
@@ -25,46 +25,37 @@ export function Hero({ content }: { content: HomeContent["hero"] }) {
 
       <Container className="mt-14 md:mt-[72px]">
         <div className="rise relative overflow-hidden rounded-3xl shadow-hero" style={rise(420)}>
-          <Photo
-            src={content.image}
-            alt={content.imageAlt}
-            priority
-            sizes="(min-width: 1200px) 1136px, 100vw"
-            className="aspect-[4/3] w-full md:aspect-[16/7]"
-          />
-
-          {stat && (
-          <div data-parallax="0.05" data-parallax-max="22" className="float-slow absolute bottom-4 left-4 hidden w-[300px] flex-col gap-3.5 rounded-2xl border border-line bg-surface p-5 shadow-float sm:flex md:bottom-8 md:left-8">
-            <span className="text-sm text-ink-subtle">{stat.label}</span>
-            <div className="flex items-baseline gap-2.5">
-              <span className="text-[44px] leading-[44px] font-medium tracking-[-0.035em]">
-                <CountUp value={stat.value} />
-              </span>
-              {stat.change && <Badge>{stat.change}</Badge>}
-            </div>
-            <svg viewBox="0 0 260 48" className="h-12 w-full" aria-hidden="true">
-              <polyline
-                fill="none"
-                stroke="var(--color-mint)"
-                strokeWidth={3}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                points="0,40 40,36 80,38 120,26 160,28 200,14 260,6"
-              />
-            </svg>
-          </div>
-          )}
-
-          {booking && (
-          <div data-parallax="-0.08" data-parallax-max="22" style={{ animationDelay: "-3s" }} className="float-slow absolute top-4 right-4 hidden w-[280px] items-center gap-3 rounded-2xl border border-line bg-surface px-[18px] py-4 shadow-card md:top-8 md:right-8 md:flex">
-            <IconTile name="calendar" />
-            <div className="flex flex-col gap-0.5 text-left">
-              <span className="text-[15px] font-semibold">{booking.title}</span>
-              {booking.detail && <span className="text-[13px] text-ink-subtle">{booking.detail}</span>}
-            </div>
-          </div>
-          )}
+          <HeroVideo />
         </div>
+      </Container>
+    </section>
+  );
+}
+
+/** Proof within the first scroll: one client's published campaign numbers, labelled as such. */
+export function ResultsStrip() {
+  return (
+    <section className="pb-10 md:pb-14">
+      <Container>
+        <Reveal className="flex flex-col gap-5 border-y border-line py-7 md:py-8">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-4">
+            {resultsStrip.stats.map((stat) => (
+              <div key={stat.label} className="flex flex-col gap-1">
+                <dt className="order-2 text-sm leading-5 text-ink-muted">{stat.label}</dt>
+                <dd className="order-1 text-[34px] leading-[38px] font-medium tracking-[-0.035em] md:text-[44px] md:leading-[46px]">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-subtle">
+            {resultsStrip.source}
+            <Link href={resultsStrip.href} className="group inline-flex items-center gap-1.5 font-medium text-mint-ink">
+              View case study
+              <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
+          </p>
+        </Reveal>
       </Container>
     </section>
   );
@@ -72,20 +63,18 @@ export function Hero({ content }: { content: HomeContent["hero"] }) {
 
 export function Industries() {
   return (
-    <section className="pt-6 pb-4 md:pt-10 md:pb-6">
+    <section className="pb-4 md:pb-6">
       <Reveal>
-      <Container className="flex flex-col items-center gap-7">
-        <p className="text-center text-[17px] text-ink-muted">
-          We work with one industry: the people who design, build and furnish spaces.
-        </p>
-        <ul className="flex flex-wrap justify-center gap-3">
-          {industries.map((item) => (
-            <li key={item} className="rounded-full border border-line bg-surface px-5 py-3 text-base font-medium">
-              {item}
-            </li>
-          ))}
-        </ul>
-      </Container>
+        <Container className="flex flex-col items-center gap-4 md:flex-row md:justify-center md:gap-5">
+          <p className="text-center text-[15px] text-ink-muted">We work with</p>
+          <ul className="flex flex-wrap justify-center gap-2">
+            {industries.map((item) => (
+              <li key={item} className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-medium">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Container>
       </Reveal>
     </section>
   );

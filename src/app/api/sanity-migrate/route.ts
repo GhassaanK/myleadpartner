@@ -214,10 +214,12 @@ export async function POST(request: Request) {
         .patch("homePage")
         .set({
           heroIntro: defaultHome.hero.intro,
+          featuredText: defaultHome.featured.paragraphs.join("\n\n"),
+          quoteText: defaultHome.featured.quote.text,
           faqs: defaultHome.faqs.map((f, i) => ({ _key: `f${i}`, _type: "faq", question: f.q, answer: f.a })),
         })
         .commit();
-      log.push("Homepage intro and questions updated");
+      log.push("Homepage intro, Steed Art text, quote and questions updated");
     }
 
     if (await client.getDocument("aboutPage")) {
