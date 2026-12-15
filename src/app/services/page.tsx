@@ -8,7 +8,7 @@ import { siteUrl } from "@/lib/site";
 
 const title = "Services for interior and renovation firms | My Lead Partner";
 const description =
-  "Google Business Profile, paid social, organic social and websites, run as one system to book more consultations for interior design and renovation businesses.";
+  "Meta ads, Google Ads, Google Business Profile, websites and appointment setting, run as one system to book site visits for design and renovation firms.";
 
 export const metadata: Metadata = {
   title,
@@ -32,12 +32,13 @@ export default async function ServicesPage() {
               style={rise(0)}
               className="rise text-[42px] leading-[46px] font-medium tracking-[-0.035em] text-balance md:text-[64px] md:leading-[66px]"
             >
-              Four parts, one <Serif>system</Serif>.
+              Five parts, one <Serif>system</Serif>.
             </h1>
             <div className="rise" style={rise(120)}>
               <Lead>
-                Each part works on its own. Together they make sure the homeowner who sees your ad finds a busy
-                Instagram, strong reviews and a website that makes booking easy.
+                Each part works on its own. Together they put you in front of homeowners on Google and Instagram,
+                back that up with strong reviews and a website that makes booking easy, and on Growth, book the visit
+                for you.
               </Lead>
             </div>
           </div>

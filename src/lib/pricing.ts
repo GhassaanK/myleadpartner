@@ -12,7 +12,7 @@ export type PricingContent = {
 /** What the page shows when Sanity is empty or can't be reached. */
 export const defaultPricing: PricingContent = {
   heading: "Two plans. Month to month. *No* setup fees.",
-  intro: "Ad spend is paid directly to Meta and isn't included. We recommend starting at CAD $1,000/month or more.",
+  intro: "Ad spend is paid directly to Meta and Google and isn't included. We recommend starting at CAD $1,000/month or more.",
   plans,
   addOns,
   comparison,

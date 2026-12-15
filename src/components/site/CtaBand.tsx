@@ -18,7 +18,7 @@ export function CtaBand({
       Find out what we&apos;d <Serif>fix</Serif> first
     </>
   ),
-  body = "Book a 30-minute call. We'll look at your Google profile, your social channels and any ads you're running, then tell you the first three things we'd change.",
+  body = "Book a 30-minute call. We'll look at your Google profile, your website and any ads you're running, then tell you the first three things we'd change.",
 }: {
   title?: ReactNode;
   body?: string;

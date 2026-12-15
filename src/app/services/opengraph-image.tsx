@@ -5,5 +5,5 @@ export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
-  return ogImage({ title: ["Four parts, one ", "system", "."] });
+  return ogImage({ title: ["Five parts, one ", "system", "."] });
 }

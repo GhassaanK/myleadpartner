@@ -27,7 +27,7 @@ export const viewport: Viewport = {
 };
 
 const description =
-  "Growth partner for interior designers, renovation contractors, kitchen and furniture makers. Ads, Google Business Profile, social and websites run as one system to book more consultations.";
+  "Growth partner for interior designers, renovation contractors, kitchen and furniture makers. Meta and Google ads, Google Business Profile, websites and appointment setting, run as one system to book more site visits.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

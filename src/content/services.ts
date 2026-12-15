@@ -131,58 +131,118 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "organic-social",
-    name: "Organic social",
-    short: "Instagram and Facebook that prove you're busy",
-    icon: "camera",
+    slug: "google-ads",
+    name: "Google Ads",
+    short: "Top of Google when homeowners search for the work",
+    icon: "search",
     plan: "Included in Growth",
-    price: "CAD $1,999/month with Growth",
-    title: ["Social channels that make your work ", "impossible", " to ignore."],
-    lead: "When someone sees your ad, they check your Instagram next. We keep your Instagram and Facebook active with your best work, so that visit ends in a booked call instead of a closed tab.",
+    price: "CAD $2,499/month with Growth, ad spend separate",
+    title: ["Be the first name homeowners see when they ", "search", "."],
+    lead: "Someone typing \"kitchen renovation contractor\" and their city is ready to talk to someone. We run Google search campaigns for the projects you want more of, in the areas you serve, and judge every keyword on visits booked, not clicks.",
     deliverables: [
       {
-        title: "Profile setup",
-        body: "Handles, bios, highlights and links set up properly, or cleaned up if they already exist.",
+        title: "Keyword research",
+        body: "The searches homeowners in your area actually use for the projects you want, and the ones to keep out.",
       },
       {
-        title: "Content calendar",
-        body: "A month planned in advance, so you approve once and stop thinking about it.",
+        title: "Campaigns by service",
+        body: "A basement search sees a basement ad and lands on a basement page, so the click turns into a booking.",
       },
       {
-        title: "Project reveals",
-        body: "Before-and-afters and finished rooms, presented the way homeowners want to see them.",
+        title: "Ad copy that filters",
+        body: "Written to turn away bargain hunters and DIY searches before they cost you a click.",
       },
       {
-        title: "Reels from your footage",
-        body: "Short videos edited from clips you or your team shoot on site.",
+        title: "Negative keywords",
+        body: "A growing list of searches you never pay for, like jobs, DIY and cheap repairs.",
       },
       {
-        title: "Captions that sound like you",
-        body: "Written in your voice, with the right local tags and hashtags.",
+        title: "Call and booking tracking",
+        body: "Every call and booking from an ad is tracked, so we know which keywords bring real projects.",
       },
       {
-        title: "Lead hand-off",
-        body: "When a comment or message looks like a real enquiry, we flag it to you straight away.",
+        title: "Weekly management",
+        body: "Bids, budgets and search terms reviewed every week, with money moved to what books visits.",
       },
     ],
     steps: [
-      { title: "Collect", body: "We gather your project photos and agree on a simple way to send footage." },
-      { title: "Plan", body: "A monthly calendar for you to approve." },
-      { title: "Publish", body: "Posts and reels go out on schedule." },
-      { title: "Review", body: "We look at what landed and adjust the next month." },
+      { title: "Research", body: "We map the searches for your services and service area, and what they cost." },
+      { title: "Build", body: "Campaigns, ads and tracking set up in a Google Ads account in your name." },
+      { title: "Launch", body: "Ads go live with a budget we agree, aimed at the work you want most." },
+      { title: "Refine", body: "Weekly cuts to wasted searches and more budget behind what books." },
     ],
     faqs: [
       {
-        q: "Do I need to film anything?",
-        a: "Short phone clips from site are enough. We handle the editing, captions and posting.",
+        q: "Is ad spend included?",
+        a: "No. You pay Google directly from your own Google Ads account. The right budget depends on your area and services, and we'll recommend a starting figure on the first call.",
       },
       {
-        q: "Can I keep my current social media person?",
-        a: "Yes. Take the Basic plan for ads and your Google profile, and keep them on organic.",
+        q: "Google Ads or Meta ads?",
+        a: "They do different jobs. Google catches people already searching. Meta reaches homeowners before they search. On Growth we run both and move budget to whichever books more visits.",
       },
       {
-        q: "Do I approve posts before they go out?",
-        a: "Yes. Nothing is published until you've approved the month's plan.",
+        q: "Who owns the Google Ads account?",
+        a: "You do. Everything runs in your account, and it stays yours if you leave.",
+      },
+    ],
+  },
+  {
+    slug: "appointment-setting",
+    name: "Appointment setting",
+    short: "We contact every lead and book the visit",
+    icon: "calendar",
+    plan: "Included in Growth",
+    price: "CAD $2,499/month with Growth",
+    title: ["We call every lead and ", "book", " the visit for you."],
+    lead: "Most leads go cold because nobody gets back to them fast enough. On Growth, our team contacts every new lead, asks your qualifying questions and books the site visit or consultation straight into your calendar. You just show up.",
+    deliverables: [
+      {
+        title: "Fast first contact",
+        body: "New leads are called and texted quickly, while they're still thinking about the project.",
+      },
+      {
+        title: "Your qualifying questions",
+        body: "We agree the questions with you, like project type, timing, area and budget range, and ask every lead the same way.",
+      },
+      {
+        title: "Booked into your calendar",
+        body: "Visits go straight into your calendar at times you've opened, with the address and project notes attached.",
+      },
+      {
+        title: "Confirmations and reminders",
+        body: "Every booking is confirmed, with a reminder before the visit to cut no-shows.",
+      },
+      {
+        title: "Follow-up that doesn't give up",
+        body: "Leads who don't answer get a planned run of calls, texts and emails, within Canada's anti-spam rules.",
+      },
+      {
+        title: "A clear lead log",
+        body: "Every lead's status in one place: contacted, booked, or not a fit, and why.",
+      },
+    ],
+    steps: [
+      { title: "Agree", body: "Your questions, service area, availability and what makes a lead a good fit." },
+      { title: "Contact", body: "We reach every new lead quickly by phone and text." },
+      { title: "Book", body: "Qualified homeowners are booked into your calendar and reminded before the visit." },
+      { title: "Report", body: "You see every lead's outcome, and we adjust the ads to bring more of the right ones." },
+    ],
+    faqs: [
+      {
+        q: "Who will my leads speak to?",
+        a: "A member of our team who books on your behalf, using a script we agree with you first.",
+      },
+      {
+        q: "What if a lead isn't a fit?",
+        a: "We tell them politely and log why, so you can see the pattern and we can adjust the ads.",
+      },
+      {
+        q: "Do I still talk to leads?",
+        a: "At the visit. You get the project notes before you arrive. If you'd rather speak to certain leads first, we flag them to you instead.",
+      },
+      {
+        q: "Is it included in Basic?",
+        a: "No. On Basic we send you every lead the moment it comes in and you book the visits. Appointment setting is part of Growth.",
       },
     ],
   },
@@ -194,7 +254,7 @@ export const services: Service[] = [
     plan: "Add-on to any plan",
     price: "CAD $699 build, then CAD $149/month care and local SEO",
     title: ["A website built to ", "book", " calls, not just look good."],
-    lead: "Your ads, Google profile and Instagram all point somewhere. We build a fast portfolio site with one job, getting the right visitor to book a consultation, then keep it updated and visible in local search.",
+    lead: "Your ads and Google profile all point somewhere. We build a fast portfolio site with one job, getting the right visitor to book a consultation, then keep it updated and visible in local search.",
     deliverables: [
       {
         title: "Portfolio that sells",

@@ -20,7 +20,7 @@ import { contactEmail, siteName, siteUrl } from "@/lib/site";
 const homeSeo = {
   title: "Interior design and renovation marketing | My Lead Partner",
   description:
-    "Ads, Google Business Profile, social and websites run as one system to book more consultations for interior designers, renovation and kitchen firms.",
+    "Meta and Google ads, Google Business Profile, websites and appointment setting that book site visits for interior designers, renovation and kitchen firms.",
 };
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,7 +39,7 @@ const organizationJsonLd = {
   logo: `${siteUrl}/mlp-logo-ink.png`,
   email: contactEmail,
   description:
-    "Growth partner for interior designers, renovation contractors, kitchen and furniture makers and architects: ads, Google Business Profile, social and websites run as one system.",
+    "Growth partner for interior designers, renovation contractors, kitchen and furniture makers and architects: Meta and Google ads, Google Business Profile, websites and appointment setting run as one system.",
   areaServed: ["Canada", "United States"],
 };
 

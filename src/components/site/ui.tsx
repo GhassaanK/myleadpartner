@@ -292,6 +292,12 @@ const iconPaths = {
       <path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4" />
     </>
   ),
+  search: (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="M20 20l-4-4" />
+    </>
+  ),
   inbox: (
     <>
       <path d="M22 12h-6l-2 3h-4l-2-3H2" />

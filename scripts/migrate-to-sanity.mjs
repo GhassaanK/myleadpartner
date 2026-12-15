@@ -15,7 +15,7 @@ if (!token) {
   process.exit(1);
 }
 const args = process.argv.slice(2);
-const parts = ["home", "pricing", "services", "about", "privacy", "posts"];
+const parts = ["home", "pricing", "services", "about", "privacy", "posts", "update"];
 const include = args.filter((a) => parts.includes(a)).map((a) => `only=${a}`).join("&");
 if (!include) {
   console.error(`Say what to copy, e.g. npm run migrate:sanity -- about privacy (parts: ${parts.join(", ")})`);

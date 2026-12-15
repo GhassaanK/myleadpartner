@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { createClient } from "next-sanity";
 import { codePosts } from "@/content/posts";
 import { privacyHtml, privacyUpdated } from "@/content/privacy";
+import { fallbackResults } from "@/content/results";
 import { services } from "@/content/services";
 import { defaultHome } from "@/lib/home";
 import { defaultAbout, defaultPrivacySeo } from "@/lib/pages";
@@ -13,7 +14,10 @@ import { apiVersion, dataset, projectId } from "@/sanity/env";
 /**
  * ONE-TIME COPY of text written in the code into Sanity. Only works on your computer
  * (npm run dev), never on the live site. Run it with: npm run migrate:sanity -- about privacy
- * Parts: home, pricing, services, about, privacy, posts. Never overwrites anything already in Sanity.
+ * Parts: home, pricing, services, about, privacy, posts.
+ * "update" is different: it OVERWRITES pricing, the five services, the homepage intro and FAQs, the About
+ * story and cards, case study service tags and post text with what's in the code. Use it after the
+ * December 2026 plan change (Google Ads and appointment setting in Growth, no organic social). Never overwrites anything already in Sanity.
  * Delete this file and scripts/migrate-to-sanity.mjs once everything is copied.
  */
 export const dynamic = "force-dynamic";
@@ -170,6 +174,78 @@ export async function POST(request: Request) {
     }
   }
 
-  if (!only.length) return Response.json({ error: "Name what to copy: home, pricing, services, about, privacy or posts." }, { status: 400 });
+  if (only.includes("update")) {
+    const p = defaultPricing;
+    await client.createOrReplace({
+      _id: "pricing",
+      _type: "pricing",
+      heading: p.heading,
+      intro: p.intro,
+      plans: p.plans.map((plan, i) => ({ _key: `p${i}`, _type: "plan", ...plan })),
+      addOns: p.addOns.map((a, i) => ({ _key: `a${i}`, _type: "addOn", ...a })),
+      columns: p.comparison.columns,
+      rows: p.comparison.rows.map((r, i) => ({ _key: `r${i}`, _type: "row", label: r.label, cells: r.cells })),
+    });
+    log.push("Pricing updated");
+
+    for (const [i, sv] of services.entries()) {
+      const [before, word, after] = sv.title;
+      await client.createOrReplace({
+        _id: `service-${sv.slug}`,
+        _type: "service",
+        name: sv.name,
+        slug: sv.slug,
+        order: i + 1,
+        headline: `${before}*${word}*${after}`,
+        lead: sv.lead,
+        plan: sv.plan,
+        price: sv.price,
+        deliverables: sv.deliverables.map((d, j) => ({ _key: `d${j}`, _type: "deliverable", ...d })),
+        steps: sv.steps.map((st, j) => ({ _key: `s${j}`, _type: "step", ...st })),
+        faqs: sv.faqs.map((f, j) => ({ _key: `f${j}`, _type: "faq", question: f.q, answer: f.a })),
+      });
+    }
+    await client.delete("service-organic-social").catch(() => null);
+    await client.delete("drafts.service-organic-social").catch(() => null);
+    log.push("Services updated, organic social removed");
+
+    if (await client.getDocument("homePage")) {
+      await client
+        .patch("homePage")
+        .set({
+          heroIntro: defaultHome.hero.intro,
+          faqs: defaultHome.faqs.map((f, i) => ({ _key: `f${i}`, _type: "faq", question: f.q, answer: f.a })),
+        })
+        .commit();
+      log.push("Homepage intro and questions updated");
+    }
+
+    if (await client.getDocument("aboutPage")) {
+      await client
+        .patch("aboutPage")
+        .set({
+          story: defaultAbout.story.join("\n\n"),
+          principles: defaultAbout.principles.map((pr, i) => ({ _key: `p${i}`, _type: "principle", ...pr })),
+        })
+        .commit();
+      log.push("About updated");
+    }
+
+    for (const c of fallbackResults) {
+      if (await client.getDocument(`caseStudy-${c.slug}`)) {
+        await client.patch(`caseStudy-${c.slug}`).set({ services: c.services }).commit();
+        log.push(`Case study tags updated: ${c.client}`);
+      }
+    }
+
+    for (const post of codePosts) {
+      if (await client.getDocument(`post-${post.slug}`)) {
+        await client.patch(`post-${post.slug}`).set({ title: post.title, body: htmlToBlocks(post.html) }).commit();
+        log.push(`Post updated: ${post.title}`);
+      }
+    }
+  }
+
+  if (!only.length) return Response.json({ error: "Name what to copy: home, pricing, services, about, privacy, posts or update." }, { status: 400 });
   return Response.json({ ok: true, imported: log });
 }

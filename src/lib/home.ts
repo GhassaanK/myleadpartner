@@ -31,7 +31,7 @@ export const defaultHome: HomeContent = {
   hero: {
     headline: "More *booked* consultations for interior design and renovation firms.",
     intro:
-      "We set up and run your ads, Google Business Profile, social channels and website as one system. It's built to bring you homeowners who are ready to book a consultation, not people collecting free quotes.",
+      "We run your Meta and Google ads, Google Business Profile and website as one system, and on Growth we book the site visits for you. It's built to bring you homeowners who are ready to talk, not people collecting free quotes.",
     note: "Plans from CAD $1,499/month. Month to month, cancel anytime.",
     image: images.hero,
     imageAlt: "Finished interior project",

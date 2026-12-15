@@ -18,12 +18,12 @@ type Row = {
 
 const scattered: Row[] = [
   {
-    icon: "camera",
-    channel: "Instagram",
-    issue: "Posted to whenever someone has time",
-    status: "Last post 5 weeks ago",
-    fixed: "Project reveals and before-and-afters every week",
-    fixedStatus: "Posting weekly",
+    icon: "search",
+    channel: "Google search",
+    issue: "Competitors show up first for your own services",
+    status: "Not showing",
+    fixed: "Search ads for the work you want, in the areas you serve",
+    fixedStatus: "Top of page",
     scatter: "lg:-rotate-2 lg:-translate-x-4",
   },
   {
@@ -59,8 +59,8 @@ const scattered: Row[] = [
     channel: "Enquiries",
     issue: "Price requests for kitchens nobody has measured",
     status: "Low intent",
-    fixed: "Homeowners asking for a site visit, not a price",
-    fixedStatus: "Qualified",
+    fixed: "Qualified site visits booked into your calendar",
+    fixedStatus: "Booked",
     scatter: "lg:-rotate-[1.5deg] lg:translate-x-4",
   },
 ];

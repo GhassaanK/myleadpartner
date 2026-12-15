@@ -77,10 +77,10 @@ function ServicesPanel({ open, fit, onNavigate }: { open: boolean; fit: boolean;
             className="absolute -top-16 -right-16 size-56 rounded-full bg-mint/20 blur-3xl transition-transform duration-700 group-hover/feat:scale-125"
           />
           <span className="relative text-[22px] leading-[28px] font-medium tracking-[-0.02em]">
-            Four parts, one <Serif className="text-mint-light">system</Serif>
+            Five parts, one <Serif className="text-mint-light">system</Serif>
           </span>
           <span className="relative mt-2 text-[14px] leading-[21px] text-on-inverse-muted">
-            Ads, Google, social and your website, run together and measured on booked consultations.
+            Meta and Google ads, your Google profile, your website and the booking, measured on visits booked.
           </span>
           <span className="relative mt-auto flex items-end justify-between gap-3 border-t border-white/10 pt-4">
             <span className="flex flex-col">

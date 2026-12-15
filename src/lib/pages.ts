@@ -64,15 +64,15 @@ export const defaultAbout: AboutContent = {
   storyHeading: "Why we *chose* one industry",
   story: [
     "An interior design client taught us more than any course could. Their ads brought in hundreds of leads, and almost none of them booked. The ads weren't the problem. Everything around them was: a form anyone could tap through, no follow-up, and nothing that helped a homeowner decide.",
-    "Fixing it meant treating ads, Google, social and the website as one system, and judging all of it on visits booked. That works especially well in this industry, because homeowners buy the same way everywhere. They look at your past work, check your reviews, and only then reach out.",
+    "Fixing it meant treating the ads, Google, the website and the follow-up as one system, and judging all of it on visits booked. That works especially well in this industry, because homeowners buy the same way everywhere. They look at your past work, check your reviews, and only then reach out.",
     "So we focused. We'd rather know one industry deeply than many on the surface.",
   ],
   workHeading: "How we *work*",
   principles: [
-    { title: "One team, every channel", body: "Ads, Google profile, social and website sit with the same people, so nothing falls between vendors." },
+    { title: "One team, every channel", body: "Ads, Google profile, website and booking sit with the same people, so nothing falls between vendors." },
     { title: "Judged on booked consultations", body: "Not clicks, reach or follower counts. If it doesn't lead to a booked call, we change it." },
     { title: "Month to month", body: "No long contracts. We keep your business by being worth it every month." },
-    { title: "Everything stays yours", body: "Your ad account, Google profile, social handles and website are in your name from day one." },
+    { title: "Everything stays yours", body: "Your ad accounts, Google profile and website are in your name from day one." },
   ],
   ctaTitle: "Let's see if we're a *fit*",
   ctaBody: "Book a 30-minute call. We'll look at where your enquiries come from today and tell you honestly whether we can help.",

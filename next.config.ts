@@ -42,6 +42,8 @@ const nextConfig: NextConfig = {
       { source: "/case-studies/:slug", destination: "/results/:slug", permanent: true },
       // The contact form was replaced by the booking calendar.
       { source: "/contact", destination: "/#book", permanent: true },
+      // Organic social is no longer offered.
+      { source: "/services/organic-social", destination: "/services", permanent: true },
     ];
   },
 };

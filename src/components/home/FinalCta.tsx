@@ -27,7 +27,7 @@ export function FinalCta() {
         </Reveal>
         <Reveal delay={100}>
           <Lead className="text-center">
-            Book a 30-minute call. We&apos;ll look at your Google profile, your social channels and any ads you&apos;re
+            Book a 30-minute call. We&apos;ll look at your Google profile, your website and any ads you&apos;re
             running, then tell you the first three things we&apos;d change. If we&apos;re not the right fit,
             we&apos;ll tell you that too.
           </Lead>
