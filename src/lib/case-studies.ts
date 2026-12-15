@@ -1,15 +1,6 @@
-import {
-  collection,
-  getDocs,
-  getFirestore,
-  limit,
-  orderBy,
-  query,
-  where,
-  type DocumentData,
-  type QueryDocumentSnapshot,
-} from "firebase/firestore/lite";
-import { getFirebaseApp } from "./firebase";
+import type { PortableTextBlock } from "next-sanity";
+import { sanityFetch } from "@/sanity/client";
+import { imageUrl } from "@/sanity/image";
 
 export type CaseStudy = {
   id: string;
@@ -27,7 +18,10 @@ export type CaseStudy = {
   publishedAt: string;
   coverImagePath: string;
   galleryImages: string[];
+  /** HTML, for case studies from the code or the old Firebase admin */
   content: string;
+  /** Rich text, for case studies written in Sanity */
+  body?: PortableTextBlock[];
 };
 
 export type HighlightMetric = {
@@ -49,123 +43,6 @@ function toIsoDate(value: unknown) {
   return new Date().toISOString();
 }
 
-function toStringList(value: unknown) {
-  if (!value) return [];
-  if (Array.isArray(value)) return value.map(String).filter(Boolean);
-  return String(value)
-    .split(/\r?\n|,/)
-    .map((item) => item.trim())
-    .filter(Boolean);
-}
-
-function toHighlightMetrics(data: DocumentData): HighlightMetric[] {
-  const value = data.highlightMetrics;
-
-  if (Array.isArray(value)) {
-    return value
-      .map((item) => {
-        if (typeof item === "string") {
-          const [metricValue, ...labelParts] = item.split("|");
-          return {
-            value: metricValue.trim(),
-            label: labelParts.join("|").trim(),
-          };
-        }
-
-        if (item && typeof item === "object") {
-          return {
-            value: String(item.value ?? "").trim(),
-            label: String(item.label ?? "").trim(),
-          };
-        }
-
-        return null;
-      })
-      .filter((item): item is HighlightMetric => Boolean(item?.value));
-  }
-
-  if (typeof value === "string") {
-    return value
-      .split(/\r?\n/)
-      .map((line) => {
-        const [metricValue, ...labelParts] = line.split("|");
-        return {
-          value: metricValue.trim(),
-          label: labelParts.join("|").trim(),
-        };
-      })
-      .filter((item) => item.value);
-  }
-
-  if (data.headlineMetric) {
-    return [
-      {
-        value: String(data.headlineMetric),
-        label: String(data.metricLabel ?? ""),
-      },
-    ];
-  }
-
-  return [];
-}
-
-function toCaseStudy(snapshot: QueryDocumentSnapshot<DocumentData>): CaseStudy {
-  const data = snapshot.data();
-  const slug = String(data.slug ?? snapshot.id);
-
-  return {
-    id: snapshot.id,
-    slug,
-    title: String(data.title ?? "Untitled case study"),
-    client: String(data.client ?? "Client"),
-    category: String(data.category ?? "Growth"),
-    summary: String(data.summary ?? ""),
-    headlineMetric: String(data.headlineMetric ?? ""),
-    metricLabel: String(data.metricLabel ?? ""),
-    highlightMetrics: toHighlightMetrics(data),
-    duration: String(data.duration ?? ""),
-    services: toStringList(data.services),
-    tags: toStringList(data.tags),
-    publishedAt: toIsoDate(data.publishedAt),
-    coverImagePath: String(data.coverImagePath ?? data.ogImagePath ?? ""),
-    galleryImages: toStringList(data.galleryImages),
-    content: String(data.content ?? ""),
-  };
-}
-
-function caseStudiesCollection() {
-  const app = getFirebaseApp();
-  if (!app) return null;
-  return collection(getFirestore(app), "caseStudies");
-}
-
-export async function getCaseStudies() {
-  const caseStudiesRef = caseStudiesCollection();
-  if (!caseStudiesRef) return [];
-
-  try {
-    const snapshot = await getDocs(query(caseStudiesRef, orderBy("publishedAt", "desc")));
-    return snapshot.docs.map(toCaseStudy);
-  } catch (error) {
-    console.error("Failed to fetch Firestore case studies", error);
-    return [];
-  }
-}
-
-export async function getCaseStudyBySlug(slug: string) {
-  const caseStudiesRef = caseStudiesCollection();
-  if (!caseStudiesRef) return null;
-
-  try {
-    const snapshot = await getDocs(query(caseStudiesRef, where("slug", "==", slug), limit(1)));
-    const doc = snapshot.docs[0];
-    return doc ? toCaseStudy(doc) : null;
-  } catch (error) {
-    console.error(`Failed to fetch Firestore case study: ${slug}`, error);
-    return null;
-  }
-}
-
 export function caseStudyDescription(caseStudy: CaseStudy, maxLength = 180) {
   const text =
     caseStudy.summary ||
@@ -176,4 +53,74 @@ export function caseStudyDescription(caseStudy: CaseStudy, maxLength = 180) {
 
   if (!text) return "A My Lead Partner case study on building growth as a system.";
   return text.length > maxLength ? `${text.slice(0, maxLength - 1).trim()}...` : text;
+}
+
+// ---------- Sanity (the CMS at /studio) ----------
+
+type SanityImage = { asset?: { _ref?: string }; alt?: string };
+type SanityCaseStudy = {
+  _id: string;
+  title?: string;
+  slug?: string;
+  client?: string;
+  category?: string;
+  summary?: string;
+  metrics?: HighlightMetric[];
+  duration?: string;
+  services?: string[];
+  tags?: string[];
+  publishedAt?: string;
+  coverImage?: SanityImage;
+  gallery?: SanityImage[];
+  body?: PortableTextBlock[];
+};
+
+const caseStudyQuery = `*[_type == "caseStudy" && defined(slug.current)]
+  | order(coalesce(order, 999) asc, publishedAt desc) {
+    _id, title, "slug": slug.current, client, category, summary, metrics[]{value, label},
+    duration, services, tags, publishedAt, coverImage, gallery, body
+  }`;
+
+function fromSanity(doc: SanityCaseStudy): CaseStudy {
+  const metrics = (doc.metrics ?? []).filter((m) => m?.value);
+  return {
+    id: doc._id,
+    slug: doc.slug ?? doc._id,
+    title: doc.title ?? "Untitled case study",
+    client: doc.client ?? "Client",
+    category: doc.category ?? "",
+    summary: doc.summary ?? "",
+    headlineMetric: metrics[0]?.value ?? "",
+    metricLabel: metrics[0]?.label ?? "",
+    highlightMetrics: metrics,
+    duration: doc.duration ?? "",
+    services: doc.services ?? [],
+    tags: doc.tags ?? [],
+    publishedAt: toIsoDate(doc.publishedAt),
+    coverImagePath: imageUrl(doc.coverImage),
+    galleryImages: (doc.gallery ?? []).map((img) => imageUrl(img, 1600)).filter(Boolean),
+    content: "",
+    body: doc.body ?? [],
+  };
+}
+
+/** Case studies published in Sanity, or null when there are none yet (or Sanity can't be reached). */
+async function getSanityCaseStudies(): Promise<CaseStudy[] | null> {
+  const docs = await sanityFetch<SanityCaseStudy[]>(caseStudyQuery);
+  return docs && docs.length ? docs.map(fromSanity) : null;
+}
+
+/**
+ * Every case study the site shows, in the order set in /studio.
+ * If Sanity can't be reached, the ones written in content/results.ts keep the page up.
+ */
+export async function getResults(): Promise<CaseStudy[]> {
+  const fromSanity = await getSanityCaseStudies();
+  if (fromSanity) return fromSanity;
+  const { fallbackResults } = await import("@/content/results");
+  return fallbackResults;
+}
+
+export async function getResult(slug: string): Promise<CaseStudy | null> {
+  return (await getResults()).find((c) => c.slug === slug) ?? null;
 }

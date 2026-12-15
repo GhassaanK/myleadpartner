@@ -1,108 +1,82 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { CtaBand } from "@/components/site/CtaBand";
+import { PageShell } from "@/components/site/PageShell";
+import { ArrowRight, Container, Lead, Serif, Stagger, rise } from "@/components/site/ui";
 import { formatPublishedAt, getPosts, postDescription } from "@/lib/posts";
+import { pageMetadata } from "@/lib/pages";
 import { siteUrl } from "@/lib/site";
 
-export const metadata = {
-  title: "Blog | My Lead Partner",
-  description:
-    "Read insights on growth strategy, marketing operations, lead generation, and building scalable business systems.",
-  openGraph: {
-    title: "Blog | My Lead Partner",
-    description:
-      "Read insights on growth strategy, marketing operations, lead generation, and building scalable business systems.",
-    url: `${siteUrl}/blog`,
-    type: "website",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Blog | My Lead Partner",
-    description: "Growth strategy and operations insights.",
-  },
-  alternates: {
-    canonical: `${siteUrl}/blog`,
-  },
-  robots: "index, follow",
-};
+// Content can change in the editor (Sanity): check for updates at most once a minute.
+export const revalidate = 60;
 
-export const revalidate = 300;
+const description =
+  "Practical notes on ads, Google Business Profile, social and websites for interior design and renovation businesses.";
 
-function CategoryBadge({ category }: { category: string }) {
-  const colors: Record<string, string> = {
-    Strategy: "bg-[var(--raised)] text-[var(--text)]",
-    Operations: "bg-[var(--raised)] text-[var(--text)]",
-    Acquisition: "bg-[var(--accent-border)] text-[var(--accent)]",
-    "Lead Generation": "bg-[var(--raised)] text-[var(--text)]",
-    Content: "bg-[var(--raised)] text-[var(--text)]",
-  };
+export const metadata: Metadata = pageMetadata(`${siteUrl}/blog`, {
+  title: "Design and renovation marketing blog | My Lead Partner",
+  description,
+});
 
-  return (
-    <span className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${colors[category] || colors.Strategy}`}>
-      {category}
-    </span>
-  );
-}
-
-export default async function Blog() {
+export default async function BlogPage() {
   const posts = await getPosts();
 
   return (
-    <main className="min-h-screen bg-[var(--background)] text-[var(--text)]">
-      <div className="relative overflow-hidden border-b border-[var(--border)] bg-gradient-to-b from-[var(--surface)] to-[var(--background)]">
-        <div className="mx-auto max-w-3xl px-6 py-12 sm:px-8 md:py-16">
-          <div className="mb-4 flex items-center">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-sm font-medium leading-relaxed text-[var(--text)] hover:opacity-90"
-            >
-              Back to home
-            </Link>
+    <PageShell>
+      <section className="pt-14 pb-12 md:pt-24 md:pb-16">
+        <Container className="flex flex-col gap-6">
+          <h1
+            style={rise(0)}
+            className="rise max-w-[820px] text-[42px] leading-[46px] font-medium tracking-[-0.035em] text-balance md:text-[64px] md:leading-[66px]"
+          >
+            Notes on <Serif>growing</Serif> a design business.
+          </h1>
+          <div className="rise" style={rise(120)}>
+            <Lead>{description}</Lead>
           </div>
-          <h1 className="font-heading text-3xl font-bold leading-tight md:text-4xl">Blog</h1>
-          <p className="mt-4 text-base leading-relaxed text-[var(--secondary)]">
-            Insights on growth strategy, marketing operations, lead generation, and building scalable systems.
-            Read how we think about business growth.
-          </p>
-        </div>
-      </div>
+        </Container>
+      </section>
 
-      <div className="mx-auto max-w-3xl px-6 py-10 sm:px-8 md:py-16">
-        {posts.length > 0 ? (
-          <div className="space-y-6">
-            {posts.map((post) => (
-              <Link
-                key={post.id}
-                href={`/blog/${post.slug}`}
-                className="group block rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6 transition-all hover:border-[var(--accent-border)] hover:bg-[var(--raised)]"
-              >
-                <div className="mb-3 flex items-center justify-between gap-4">
-                  <CategoryBadge category={post.category} />
-                  <span className="text-xs text-[var(--secondary)]">{post.readTime}</span>
-                </div>
+      <section className="pb-8">
+        <Container>
+          {posts.length > 0 ? (
+            <Stagger className="grid gap-5 md:grid-cols-2">
+              {posts.map((post) => (
+                <Link
+                  key={post.id}
+                  href={`/blog/${post.slug}`}
+                  className="group flex flex-col gap-4 rounded-3xl border border-line bg-surface p-7 shadow-card transition duration-300 hover:-translate-y-0.5 hover:shadow-float md:p-8"
+                >
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="rounded-full bg-sunken px-3 py-1.5 text-[13px] font-medium text-ink-muted">
+                      {post.category}
+                    </span>
+                    <span className="text-[13px] text-ink-subtle">{post.readTime}</span>
+                  </div>
+                  <h2 className="text-[24px] leading-[30px] font-medium tracking-[-0.025em] text-balance">{post.title}</h2>
+                  <p className="text-[15px] leading-6 text-ink-muted">{postDescription(post, 160)}</p>
+                  <div className="mt-auto flex items-center justify-between border-t border-line pt-5 text-[14px]">
+                    <span className="text-ink-subtle">{formatPublishedAt(post.publishedAt)}</span>
+                    <span className="inline-flex items-center gap-1.5 font-medium text-mint-ink">
+                      Read article
+                      <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </Stagger>
+          ) : (
+            <div className="rise flex flex-col items-start gap-2 rounded-3xl border border-line bg-surface p-8 shadow-card" style={rise(220)}>
+              <span className="text-[19px] font-semibold">The first articles are on the way.</span>
+              <span className="text-[15px] leading-6 text-ink-muted">
+                In the meantime, book a call and ask us anything about your marketing.
+              </span>
+            </div>
+          )}
+        </Container>
+      </section>
 
-                <h2 className="font-heading text-xl font-bold leading-snug text-[var(--text)] transition-colors group-hover:text-[var(--accent)]">
-                  {post.title}
-                </h2>
-
-                <p className="mt-3 text-base leading-relaxed text-[var(--secondary)]">
-                  {postDescription(post)}
-                </p>
-
-                <div className="mt-4 flex items-center justify-between gap-4">
-                  <span className="text-xs text-[var(--muted)]">{formatPublishedAt(post.publishedAt)}</span>
-                  <span className="text-sm leading-relaxed text-[var(--accent)] transition-transform group-hover:translate-x-1">
-                    Read article
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <div className="border-t border-[var(--border)] pt-8">
-            <p className="text-[var(--secondary)]">No articles are published yet.</p>
-          </div>
-        )}
-      </div>
-    </main>
+      <CtaBand />
+    </PageShell>
   );
 }

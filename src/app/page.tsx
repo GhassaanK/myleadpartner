@@ -1,77 +1,96 @@
 import type { Metadata } from "next";
-import { HomePageClient } from "./page-client";
-import { getCaseStudies } from "@/lib/case-studies";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { PageMotion } from "@/components/site/PageMotion";
+import { FloatingCta } from "@/components/site/FloatingCta";
+import { Hero, Industries } from "@/components/home/Hero";
+import { Problem } from "@/components/home/Problem";
+import { System } from "@/components/home/System";
+import { Process } from "@/components/home/Process";
+import { FeaturedCase, MoreWork } from "@/components/home/Work";
+import { Comparison, Pricing } from "@/components/home/Pricing";
+import { Faq, Fit } from "@/components/home/Fit";
+import { FinalCta } from "@/components/home/FinalCta";
+import { getHomeContent } from "@/lib/home";
+import { getHomeSeo, pageMetadata } from "@/lib/pages";
+import { getPricing } from "@/lib/pricing";
 import { contactEmail, siteName, siteUrl } from "@/lib/site";
 
-export const revalidate = 300;
-
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: "My Lead Partner | Your Embedded Growth Partner",
+// The site-wide title and description, unless changed in /studio under Homepage.
+const homeSeo = {
+  title: "Interior design and renovation marketing | My Lead Partner",
   description:
-    "Tired of agencies that deliver reports but not revenue? My Lead Partner embeds into your business as a growth partner, handling ads, lead gen, web, and strategy as one integrated system.",
-  openGraph: {
-    title: "My Lead Partner | Your Embedded Growth Partner",
-    description:
-      "My Lead Partner embeds into your business as a growth partner. Paid ads, lead generation, web development, and strategy operating as one system, not separate vendors.",
-    url: siteUrl,
-    siteName,
-    type: "website",
-    locale: "en_US",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "My Lead Partner | Your Embedded Growth Partner",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "My Lead Partner | Your Embedded Growth Partner",
-    description:
-      "We build the system that scales your business. Paid ads, lead gen, web, and growth management under one partnership.",
-    images: ["/og-image.png"],
-  },
-  alternates: {
-    canonical: siteUrl,
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-    },
-  },
+    "Ads, Google Business Profile, social and websites run as one system to book more consultations for interior designers, renovation and kitchen firms.",
 };
 
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getHomeSeo(homeSeo);
+  return { ...pageMetadata(siteUrl, seo), title: { absolute: seo.title } };
+}
+
+// Who the business is. Only facts shown on the site: no address, phone or social profiles yet.
+// Add social profile URLs to sameAs once they are final.
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${siteUrl}/#organization`,
+  name: siteName,
+  url: siteUrl,
+  logo: `${siteUrl}/mlp-logo-ink.png`,
+  email: contactEmail,
+  description:
+    "Growth partner for interior designers, renovation contractors, kitchen and furniture makers and architects: ads, Google Business Profile, social and websites run as one system.",
+  areaServed: ["Canada", "United States"],
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
+  name: siteName,
+  url: siteUrl,
+  publisher: { "@id": `${siteUrl}/#organization` },
+  inLanguage: "en-CA",
+};
+
+// Edits published in /studio show within a minute.
+export const revalidate = 60;
+
 export default async function Home() {
-  const caseStudies = await getCaseStudies();
-
-  const pricingText = "We work on custom monthly retainers. Our services start from as low as $499.";
-
-  const organizationJsonLd = {
+  const [content, pricing] = await Promise.all([getHomeContent(), getPricing()]);
+  const faqJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: siteName,
-    url: siteUrl,
-    email: contactEmail,
-    logo: `${siteUrl}/mlp-logo-white-cropped.png`,
-    sameAs: [
-      "https://www.linkedin.com/company/my-lead-partner",
-      "https://www.instagram.com/myleadpartner",
-    ],
+    "@type": "FAQPage",
+    mainEntity: content.faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-      />
-      <HomePageClient caseStudies={caseStudies} pricingText={pricingText} />
+      <PageMotion />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <SiteHeader />
+      <main className="page-fade">
+        <Hero content={content.hero} />
+        <Industries />
+        <Problem />
+        <System />
+        <Process />
+        <FeaturedCase content={content.featured} />
+        <MoreWork />
+        <Pricing content={pricing} />
+        <Comparison comparison={pricing.comparison} />
+        <Fit />
+        <Faq faqs={content.faqs} />
+        <FinalCta />
+      </main>
+      <SiteFooter />
+      <FloatingCta />
     </>
   );
 }

@@ -1,200 +1,165 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  formatPublishedAt,
-  getPostBySlug,
-  getPosts,
-  postDescription,
-} from "@/lib/posts";
+import { CtaBand } from "@/components/site/CtaBand";
+import { PageShell } from "@/components/site/PageShell";
+import { ArrowRight, Container, Reveal, Stagger, rise } from "@/components/site/ui";
+import { formatPublishedAt, getPostBySlug, getPosts, postDescription } from "@/lib/posts";
+import { RichText } from "@/components/site/RichText";
+import { prose } from "@/lib/prose";
 import { defaultAuthor, siteName, siteUrl } from "@/lib/site";
 
-export const revalidate = 300;
+// Content can change in the editor (Sanity): check for updates at most once a minute.
+export const revalidate = 60;
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateStaticParams() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
-
-  if (!post) {
-    return {
-      title: "Article Not Found | My Lead Partner",
-    };
-  }
+  if (!post) return { title: "Article not found | My Lead Partner" };
 
   const url = `${siteUrl}/blog/${post.slug}`;
   const description = postDescription(post);
-
+  const image = post.ogImagePath || `/blog-og/${post.slug}`;
+  // Google shows about 60 characters: add the brand only when the title leaves room for it.
+  const branded = `${post.title} | ${siteName}`;
   return {
-    title: `${post.title} | My Lead Partner`,
+    title: { absolute: branded.length <= 60 ? branded : post.title },
     description,
     authors: [{ name: post.author || defaultAuthor }],
+    alternates: { canonical: url },
     openGraph: {
       title: post.title,
       description,
       url,
       type: "article",
-      locale: "en_US",
       siteName,
       publishedTime: post.publishedAt,
+      modifiedTime: post.updatedAt,
       authors: [post.author || defaultAuthor],
       tags: post.tags,
       section: post.category,
-      images: [
-        {
-          url: post.ogImagePath || `/blog-og/${post.slug}`,
-          width: 1200,
-          height: 630,
-          alt: `${post.title} | My Lead Partner`,
-        },
-      ],
+      images: [{ url: image, width: 1200, height: 630, alt: post.title }],
     },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description,
-      images: [post.ogImagePath || `/blog-og/${post.slug}`],
-    },
-    alternates: {
-      canonical: url,
-    },
+    twitter: { card: "summary_large_image", title: post.title, description, images: [image] },
   };
 }
 
-export async function generateStaticParams() {
-  const posts = await getPosts();
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
-}
-
-export default async function BlogArticle({ params }: { params: Promise<{ slug: string }> }) {
+export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
-
-  if (!post) {
-    notFound();
-  }
+  if (!post) notFound();
 
   const url = `${siteUrl}/blog/${post.slug}`;
-  const description = postDescription(post);
+  const image = post.ogImagePath?.startsWith("http") ? post.ogImagePath : `${siteUrl}${post.ogImagePath || `/blog-og/${post.slug}`}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
-    description,
+    description: postDescription(post),
     datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
-    image: post.ogImagePath || `${siteUrl}/blog-og/${post.slug}`,
+    dateModified: post.updatedAt,
+    image,
     url,
-    mainEntityOfPage: url,
-    author: {
-      "@type": "Organization",
-      name: post.author || defaultAuthor,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: siteName,
-      url: siteUrl,
-    },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    author: { "@type": "Organization", name: post.author || defaultAuthor, url: siteUrl },
+    publisher: { "@id": `${siteUrl}/#organization`, "@type": "Organization", name: siteName, url: siteUrl, logo: { "@type": "ImageObject", url: `${siteUrl}/mlp-logo-ink.png` } },
     articleSection: post.category,
     keywords: post.tags.join(", "),
+    inLanguage: "en-CA",
   };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${siteUrl}/blog` },
+      { "@type": "ListItem", position: 3, name: post.title, item: url },
+    ],
+  };
+  // Three more to read: same topic first, then the newest.
+  const all = await getPosts();
+  const others = all.filter((p) => p.slug !== post.slug);
+  const related = [...others.filter((p) => p.category === post.category), ...others.filter((p) => p.category !== post.category)].slice(0, 3);
 
   return (
-    <main className="min-h-screen bg-[var(--background)] text-[var(--text)]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <div className="relative overflow-hidden border-b border-[var(--border)] bg-gradient-to-b from-[var(--surface)] to-[var(--background)]">
-        <div className="mx-auto max-w-3xl px-6 py-12 sm:px-8 md:py-16">
-          <div className="mb-6 flex items-center gap-2">
+    <PageShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <article>
+        <header className="pt-12 pb-10 md:pt-20 md:pb-14">
+          <Container className="flex max-w-[860px] flex-col gap-7">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-sm font-medium leading-relaxed text-[var(--text)] hover:opacity-90"
+              style={rise(0)}
+              className="rise group inline-flex w-fit items-center gap-2 text-[15px] font-medium text-ink-muted hover:text-ink"
             >
-              Back to blog
+              <ArrowRight className="rotate-180 transition-transform group-hover:-translate-x-0.5" />
+              All articles
             </Link>
-          </div>
+            <div style={rise(60)} className="rise flex flex-wrap items-center gap-3 text-[14px] text-ink-subtle">
+              <span className="rounded-full bg-sunken px-3 py-1.5 text-[13px] font-medium text-ink-muted">
+                {post.category}
+              </span>
+              <span>{post.readTime}</span>
+            </div>
+            <h1
+              style={rise(120)}
+              className="rise text-[36px] leading-[40px] font-medium tracking-[-0.035em] text-balance md:text-[52px] md:leading-[56px]"
+            >
+              {post.title}
+            </h1>
+            <div style={rise(200)} className="rise flex flex-wrap gap-x-5 gap-y-1 border-t border-line pt-5 text-[14px]">
+              <span className="text-ink">{post.author || defaultAuthor}</span>
+              <span className="text-ink-subtle">{formatPublishedAt(post.publishedAt)}</span>
+            </div>
+          </Container>
+        </header>
 
-          <div className="mb-4 flex flex-wrap items-center gap-3">
-            <span className="inline-block rounded-full bg-[var(--raised)] px-3 py-1 text-xs font-medium text-[var(--text)]">
-              {post.category}
-            </span>
-            <span className="text-xs text-[var(--muted)]">{post.readTime}</span>
-          </div>
+        <section className="pb-16 md:pb-24">
+          <Container className="max-w-[860px]">
+            <Reveal>
+              {post.body?.length ? (
+                <RichText value={post.body} />
+              ) : (
+                <div className={prose} dangerouslySetInnerHTML={{ __html: post.content }} />
+              )}
+            </Reveal>
+          </Container>
+        </section>
+      </article>
 
-          <h1 className="font-heading text-3xl font-bold leading-tight md:text-4xl">{post.title}</h1>
-          <p className="mt-4 text-sm leading-relaxed text-[var(--secondary)]">
-            By {post.author || defaultAuthor} · {formatPublishedAt(post.publishedAt)}
-          </p>
-        </div>
-      </div>
+      {related.length > 0 && (
+        <section className="border-t border-line py-16 md:py-24">
+          <Container className="flex flex-col gap-10">
+            <Reveal>
+              <h2 className="text-[30px] leading-9 font-medium tracking-[-0.03em] md:text-[38px] md:leading-[44px]">Keep reading</h2>
+            </Reveal>
+            <Stagger className="grid gap-5 md:grid-cols-3">
+              {related.map((r) => (
+                <Link
+                  key={r.slug}
+                  href={`/blog/${r.slug}`}
+                  className="group flex flex-col gap-3 rounded-2xl border border-line bg-surface p-6 shadow-card transition duration-200 hover:-translate-y-0.5 hover:shadow-float"
+                >
+                  <span className="text-[13px] text-ink-subtle">{r.category}</span>
+                  <h3 className="text-[19px] leading-[26px] font-semibold tracking-[-0.01em] text-balance">{r.title}</h3>
+                  <span className="mt-auto inline-flex items-center gap-2 pt-2 text-[15px] font-medium text-mint-ink">
+                    Read
+                    <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
+              ))}
+            </Stagger>
+          </Container>
+        </section>
+      )}
 
-      <div className="mx-auto max-w-3xl px-6 py-12 sm:px-8 md:py-16">
-        <article className="prose prose-invert max-w-none space-y-6 text-[var(--text)]">
-          <style>{`
-            .prose h2 {
-              font-family: var(--font-heading), Arial, sans-serif;
-              font-size: 1.375rem;
-              font-weight: 700;
-              color: var(--text);
-              line-height: 1.25;
-              margin-top: 2rem;
-              margin-bottom: 0.75rem;
-            }
-            .prose h3 {
-              font-family: var(--font-heading), Arial, sans-serif;
-              font-size: 1.15rem;
-              font-weight: 700;
-              color: var(--text);
-              line-height: 1.3;
-              margin-top: 1.5rem;
-              margin-bottom: 0.65rem;
-            }
-            .prose p {
-              font-size: 1rem;
-              line-height: 1.75;
-              color: var(--secondary);
-              margin-bottom: 1rem;
-            }
-            .prose ul,
-            .prose ol {
-              color: var(--secondary);
-              margin-bottom: 1rem;
-              padding-left: 1.25rem;
-              line-height: 1.75;
-            }
-            .prose li {
-              margin-bottom: 0.5rem;
-            }
-            .prose a {
-              color: var(--accent);
-              text-decoration: underline;
-              text-underline-offset: 0.2em;
-            }
-            .prose strong {
-              color: var(--text);
-              font-weight: 600;
-            }
-          `}</style>
-          <div dangerouslySetInnerHTML={{ __html: post.content }} />
-        </article>
-
-        <div className="mt-12 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-8">
-          <h3 className="font-heading text-xl font-bold leading-snug text-[var(--text)]">
-            Ready to build growth as a system?
-          </h3>
-          <p className="mt-2 text-base leading-relaxed text-[var(--secondary)]">
-            My Lead Partner connects acquisition, web, content, and operating rhythm so growth does not sit in silos.
-          </p>
-          <Link
-            href="/#contact"
-            className="mt-4 inline-block rounded-md bg-[var(--accent)] px-4 py-2 font-medium text-[var(--background)] transition-opacity hover:opacity-90"
-          >
-            Book a discovery call
-          </Link>
-        </div>
-      </div>
-    </main>
+      <CtaBand />
+    </PageShell>
   );
 }
