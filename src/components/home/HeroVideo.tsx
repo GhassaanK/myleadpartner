@@ -43,8 +43,9 @@ export function HeroVideo() {
     <div className="relative">
       <video
         ref={ref}
-        className="block aspect-video w-full bg-sunken object-cover"
-        poster="/videos/mlp-intro-poster.webp"
+        // 4:5 cut on phones, 16:9 from tablets up. The still frame is a background per size,
+        // since a poster attribute can't change with screen width.
+        className="block aspect-[4/5] w-full bg-[url(/videos/mlp-intro-4x5-poster.webp)] bg-cover bg-center object-cover md:aspect-video md:bg-[url(/videos/mlp-intro-poster.webp)]"
         muted
         loop
         playsInline
@@ -52,7 +53,7 @@ export function HeroVideo() {
         controls={reduced}
         aria-label="My Lead Partner in 20 seconds: from scattered marketing to booked consultations"
       >
-        <source src="/videos/mlp-intro-1280.mp4" type="video/mp4" media="(max-width: 767px)" />
+        <source src="/videos/mlp-intro-4x5.mp4" type="video/mp4" media="(max-width: 767px)" />
         <source src="/videos/mlp-intro.mp4" type="video/mp4" />
       </video>
       {!reduced && (
